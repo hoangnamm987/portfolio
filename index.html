@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Cá Nhân - Nhập môn CNS & AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        
+        /* Custom Typography from Reference */
+        .title-primary {
+            font-family: 'Inter', sans-serif;
+            color: #0F172A; /* Slate 900 */
+        }
+        .title-secondary {
+            font-family: 'Playfair Display', serif;
+            color: #B91C1C; /* Red 700 - matching the reference */
+            font-style: italic;
+        }
+
+        /* Side Navigation Styles */
+        .side-nav-dot {
+            transition: all 0.3s ease;
+        }
+        .side-nav-dot.active {
+            background-color: #2563eb;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+        .side-nav-item:hover .side-nav-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Accordion Animations */
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 0.5rem;
+            padding-bottom: 1.5rem;
+        }
+        .accordion-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* Modal Styles */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.95);
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        /* Hide scrollbar for clean modal look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900 relative">
+
+    <!-- Navbar Top -->
+    <header class="fixed w-full top-0 z-50 glass-effect border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#gioi-thieu" class="text-xl font-bold text-blue-600 font-serif tracking-wide">
+                        <i class="fa-solid fa-laptop-code mr-2"></i>UET Portfolio
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#gioi-thieu" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Giới thiệu</a>
+                    <a href="#du-an" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Dự án</a>
+                    <a href="#tong-ket" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Tổng kết</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side Navigation -->
+    <nav class="hidden xl:flex fixed right-8 top-1/2 -translate-y-1/2 flex-col gap-5 z-40" id="side-nav">
+        <a href="#gioi-thieu" class="side-nav-item group relative flex items-center justify-end">
+            <span class="side-nav-tooltip absolute right-8 bg-slate-800 text-white text-xs px-3 py-1.5 rounded opacity-0 translate-x-2 transition-all whitespace-nowrap pointer-events-none">Giới thiệu</span>
+            <div class="side-nav-dot w-3 h-3 rounded-full bg-slate-300 border border-slate-400"></div>
+        </a>
+        <a href="#du-an" class="side-nav-item group relative flex items-center justify-end">
+            <span class="side-nav-tooltip absolute right-8 bg-slate-800 text-white text-xs px-3 py-1.5 rounded opacity-0 translate-x-2 transition-all whitespace-nowrap pointer-events-none">Dự án</span>
+            <div class="side-nav-dot w-3 h-3 rounded-full bg-slate-300 border border-slate-400"></div>
+        </a>
+        <a href="#tong-ket" class="side-nav-item group relative flex items-center justify-end">
+            <span class="side-nav-tooltip absolute right-8 bg-slate-800 text-white text-xs px-3 py-1.5 rounded opacity-0 translate-x-2 transition-all whitespace-nowrap pointer-events-none">Tổng kết</span>
+            <div class="side-nav-dot w-3 h-3 rounded-full bg-slate-300 border border-slate-400"></div>
+        </a>
+    </nav>
+
+    <main class="pt-16 pb-12">
+        
+        <!-- Section 1: Hero & Giới thiệu -->
+        <section id="gioi-thieu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 min-h-[90vh] flex items-center">
+            <div class="w-full">
+                <div class="flex flex-col-reverse lg:flex-row gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Cột trái: Nội dung -->
+                    <div class="w-full lg:w-1/2 space-y-8 flex flex-col justify-center">
+                        <div>
+                            <div class="text-xs uppercase tracking-[0.2em] text-red-700 font-semibold mb-6 flex items-center gap-4">
+                                <span>Báo cáo cuối kỳ</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-700 opacity-50"></span>
+                                <span>2025–2026</span>
+                            </div>
+                            
+                            <h1 class="text-5xl md:text-6xl lg:text-7xl font-black title-primary leading-tight mb-2 tracking-tight">
+                                NHẬP MÔN
+                            </h1>
+                            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold title-secondary leading-tight mb-6">
+                                CNS & AI
+                            </h1>
+                            
+                            <p class="mt-6 text-lg text-slate-600 leading-relaxed max-w-md">
+                                Xây dựng Portfolio cá nhân để tổng hợp hành trình khám phá Công nghệ số và Trí tuệ nhân tạo tại UET–VNU.
+                            </p>
+                        </div>
+
+                        <div class="pl-5 border-l-2 border-red-700 py-1 my-8">
+                            <h3 class="font-bold text-slate-900 text-lg">Trần Hoàng Nam</h3>
+                            <p class="text-slate-600 font-medium">MSSV: 25020284</p>
+                        </div>
+
+                        <div>
+                            <a href="#du-an" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-red-700 hover:bg-red-800 rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 group">
+                                Khám phá ngay 
+                                <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Cột phải: Hình ảnh -->
+                    <div class="w-full lg:w-1/2 relative flex justify-center lg:justify-end">
+                        <div class="relative w-full max-w-[500px] aspect-[4/5] rounded-[2.5rem] overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-red-600/20 to-blue-600/20 blur-2xl group-hover:blur-3xl transition-all duration-500 rounded-[2.5rem] -z-10"></div>
+                            
+                            <div class="absolute inset-0 rounded-[2.5rem] p-1 bg-gradient-to-br from-white/60 via-transparent to-white/60 z-10 pointer-events-none mix-blend-overlay"></div>
+                            
+                            <img src="https://i.postimg.cc/VsRLXgPT/IMG-5449.png" class="object-cover w-full h-full min-h-[400px] md:min-h-[500px] rounded-[2rem] relative z-10 shadow-2xl" alt="Chân dung">                            
+                            <div class="absolute bottom-6 right-6 text-white/80 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <i class="fa-solid fa-sparkles text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phần Mục tiêu & Định hướng -->
+                <div class="mt-24 pt-12 border-t border-slate-200/60 max-w-5xl mx-auto">
+                    <div class="text-center mb-10">
+                        <h3 class="text-3xl font-bold text-slate-900 font-serif">
+                            Mục tiêu & Định hướng
+                        </h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-xl">Mục tiêu học tập</h4>
+                            </div>
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-blue-500 mt-1"></i> 
+                                    <span>Nắm vững nền tảng Khoa học máy tính và các công nghệ số cốt lõi.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-blue-500 mt-1"></i> 
+                                    <span>Biến AI tạo sinh thành "trợ lý đắc lực" để tăng tốc quá trình tự học và nghiên cứu.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-blue-500 mt-1"></i> 
+                                    <span>Rèn luyện tư duy phản biện, kỹ năng giải quyết vấn đề logic qua từng dự án.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-xl group-hover:bg-red-700 group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-xl">Định hướng tương lai</h4>
+                            </div>
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-red-500 mt-1"></i> 
+                                    <span>Trở thành Kỹ sư phần mềm nhạy bén, có khả năng ứng dụng AI vào thực tế.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-red-500 mt-1"></i> 
+                                    <span>Trang bị tư duy "Lifelong Learning" để liên tục thích ứng trong kỷ nguyên số.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-red-500 mt-1"></i> 
+                                    <span>Sáng tạo các sản phẩm công nghệ mang lại giá trị thiết thực cho cộng đồng.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Dự án -->
+        <section id="du-an" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-slate-100 rounded-[2.5rem]">
+            <div class="text-center mb-14">
+                <span class="font-mono text-blue-600 font-semibold tracking-wider uppercase text-sm mb-2 block">Programs</span>
+                <h2 class="text-4xl font-extrabold text-slate-900 font-serif">Tổng hợp Dự án & Bài tập</h2>
+                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Hệ thống hóa và trình bày các kết quả bài tập thành phần từ Bài 1 đến Bài 6.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Bài 1 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                                <i class="fa-regular fa-folder-open"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Hệ thống tệp & Thư mục</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập trên máy tính cá nhân.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-blue-50 transition-colors" onclick="openModal('modal-bai1')">
+                        <div class="flex items-center text-blue-600 text-sm font-medium">
+                            <i class="fa-solid fa-folder-open mr-2"></i> Xem chi tiết & File PDF <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bài 2 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-teal-600 transition-colors">Tìm kiếm thông tin</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">Sử dụng toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn thông tin học thuật.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-teal-50 transition-colors" onclick="openModal('modal-bai2')">
+                        <div class="flex items-center text-teal-600 text-sm font-medium">
+                            <i class="fa-solid fa-file-word mr-2"></i> Xem chi tiết báo cáo <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bài 3 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-purple-600 transition-colors">Viết Prompt hiệu quả</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">So sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI tạo sinh.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-purple-50 transition-colors" onclick="openModal('modal-bai3')">
+                        <div class="flex items-center text-purple-600 text-sm font-medium">
+                            <i class="fa-solid fa-file-word mr-2"></i> Xem chi tiết báo cáo <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bài 4 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">04</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors">Công cụ hợp tác</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">Sử dụng công cụ trực tuyến để quản lý dự án nhóm và phối hợp làm việc.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-orange-50 transition-colors" onclick="openModal('modal-bai4')">
+                        <div class="flex items-center text-orange-600 text-sm font-medium">
+                            <i class="fa-solid fa-file-word mr-2"></i> Xem chi tiết báo cáo <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bài 5 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">05</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-pink-600 transition-colors">AI hỗ trợ sáng tạo</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">Trưng bày sản phẩm nội dung số hoàn thiện được hỗ trợ bởi Trí tuệ nhân tạo (Canva AI, ChatGPT).</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-pink-50 transition-colors" onclick="openModal('modal-bai5')">
+                        <div class="flex items-center text-pink-600 text-sm font-medium">
+                            <i class="fa-solid fa-file-word mr-2"></i> Xem chi tiết báo cáo <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bài 6 -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <span class="font-mono text-3xl text-slate-200 font-bold">06</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-green-600 transition-colors">Liêm chính học thuật</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-1">Mục tiêu:</p>
+                        <p class="text-sm text-slate-600 mb-4">Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto cursor-pointer group-hover:bg-green-50 transition-colors" onclick="openModal('modal-bai6')">
+                        <div class="flex items-center text-green-600 text-sm font-medium hover:underline">
+                            <i class="fa-solid fa-file-word mr-2"></i> Xem chi tiết báo cáo <i class="fa-solid fa-arrow-right ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Tổng kết -->
+        <section id="tong-ket" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 min-h-[80vh] flex items-center">
+            <div class="w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 px-8 py-8 text-center md:text-left">
+                    <span class="font-mono text-blue-200 font-semibold tracking-wider uppercase text-sm mb-2 block">Summary</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white font-serif"><i class="fa-solid fa-lightbulb text-yellow-300 mr-3"></i>Trang Tổng Kết & Nhìn Lại</h2>
+                </div>
+                
+                <div class="p-6 md:p-8 space-y-4 bg-slate-50" id="accordion-container">
+                    
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item active bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                        <button class="accordion-header w-full px-6 py-5 flex justify-between items-center bg-white hover:bg-slate-50 transition-colors text-left">
+                            <span class="font-bold text-slate-900 text-lg">01. Trải nghiệm và cảm nhận cá nhân</span>
+                            <i class="fa-solid fa-chevron-down text-blue-500 transition-transform duration-300 text-xl"></i>
+                        </button>
+                        <div class="accordion-content px-6 text-slate-600 leading-relaxed border-t border-slate-100">
+                            Hành trình xây dựng trang Portfolio này giúp em hiểu rằng Công nghệ số không chỉ là công cụ, mà là một tư duy giải quyết vấn đề mới mẻ và sáng tạo. Thay vì chỉ nộp các bài tập rời rạc, việc xâu chuỗi chúng lại mang lại cho em cảm giác như mình đang xây dựng một tài sản kỹ thuật số thực sự. Em tự hào về khối lượng kiến thức số mình đã thực hành và làm chủ được.
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                        <button class="accordion-header w-full px-6 py-5 flex justify-between items-center bg-white hover:bg-slate-50 transition-colors text-left">
+                            <span class="font-bold text-slate-900 text-lg">02. Kiến thức và Kỹ năng đạt được</span>
+                            <i class="fa-solid fa-chevron-down text-blue-500 transition-transform duration-300 text-xl"></i>
+                        </button>
+                        <div class="accordion-content px-6 text-slate-600 leading-relaxed border-t border-slate-100">
+                            <ul class="space-y-3 mt-2">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i>
+                                    <span><strong>Kỹ năng Prompt Engineering:</strong> Thay đổi hoàn toàn cách em tiếp cận thông tin, biết cách "thuê" AI làm trợ lý đắc lực.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i>
+                                    <span><strong>Đánh giá nguồn tin:</strong> Giúp em tư duy phản biện tốt hơn, kiểm chứng thông tin chính xác trên không gian mạng.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i>
+                                    <span><strong>Tư duy số hóa:</strong> Biết cách tổ chức dữ liệu, làm việc nhóm online và tuân thủ đạo đức khi dùng công nghệ.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                        <button class="accordion-header w-full px-6 py-5 flex justify-between items-center bg-white hover:bg-slate-50 transition-colors text-left">
+                            <span class="font-bold text-slate-900 text-lg">03. Điểm đắc ý & Thách thức vượt qua</span>
+                            <i class="fa-solid fa-chevron-down text-blue-500 transition-transform duration-300 text-xl"></i>
+                        </button>
+                        <div class="accordion-content px-6 text-slate-600 leading-relaxed border-t border-slate-100">
+                            <div class="space-y-4 mt-2">
+                                <p>
+                                    <strong class="text-slate-800"><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Điểm đắc ý nhất:</strong> Em rất tâm đắc với sản phẩm ở Bài tập thiết kế nội dung bằng AI, vì em đã kết hợp thành công nhiều công cụ để tạo ra một sản phẩm nhìn rất chuyên nghiệp.
+                                </p>
+                                <p>
+                                    <strong class="text-slate-800"><i class="fa-solid fa-mountain text-blue-500 mr-2"></i>Thách thức vượt qua:</strong> Thử thách lớn nhất là làm sao để cá nhân hóa nội dung AI và thiết kế Portfolio này. Việc sắp xếp nội dung sao cho gọn gàng, dễ đọc tốn khá nhiều thời gian. Tuy nhiên, qua đó em rèn luyện được tính kiên nhẫn và kỹ năng tự học công nghệ mới.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center font-mono">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="text-lg text-slate-200 mb-2">© 2026 UET-VNU • Trần Hoàng Nam</p>
+            <p class="text-sm">Bài tập dự án cá nhân - Môn Nhập môn Công nghệ số</p>
+            <p class="text-sm mt-1">MSSV: 25020284</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Modal Bài 1 -->
+    <div id="modal-bai1" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai1')"></div>
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Thực hành: Hệ thống tệp & Thư mục</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai1')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-3xl mx-auto space-y-10">
+                    <!-- Nội dung bài 1 giữ nguyên -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span> 
+                            Mở File Explorer & Truy cập ổ đĩa
+                        </h4>
+                        <ul class="list-disc list-inside text-slate-600 space-y-2 ml-2">
+                            <li><strong>1. Mở File Explorer:</strong> Nhấn tổ hợp phím <code>Windows + E</code> hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.</li>
+                            <li><strong>2. Truy cập ổ đĩa/thư mục:</strong> Ở cột bên trái, nhấp vào <em>This PC</em>, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ D: hoặc E:).</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span> 
+                            Tạo và truy cập thư mục mới
+                        </h4>
+                        <ul class="list-disc list-inside text-slate-600 space-y-2 ml-2">
+                            <li><strong>3. Tạo thư mục mới:</strong> Nhấp chuột phải vào một khoảng trống -> chọn <em>New -> Folder</em>. Đặt tên là <code>ThucHanh_TranHoangNam</code>. Nhấn Enter.</li>
+                            <li><strong>4. Vào thư mục vừa tạo:</strong> Nhấp đúp vào thư mục <code>ThucHanh_TranHoangNam</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://drive.google.com/file/d/1GfQOBtSC8Qel8TIqshgBh975XfRiEicG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File PDF Minh Chứng
+                </a>
+                <button onclick="closeModal('modal-bai1')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bài 2 -->
+    <div id="modal-bai2" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai2')"></div>
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Báo Cáo Đánh Giá Nguồn Tin</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai2')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <!-- Nội dung bài 2 giữ nguyên -->
+                    <div class="text-center space-y-2">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Ứng dụng của Học máy trong Phát hiện Mã độc</h2>
+                        <p class="text-slate-500 font-medium">Báo cáo đánh giá nguồn tin & Tài liệu tham khảo</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-teal-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> 1. Giới thiệu chủ đề và phạm vi</h4>
+                        <div class="space-y-4 text-slate-600">
+                            <p><strong>Lý do chọn đề tài:</strong> Trong bối cảnh chuyển đổi số mạnh mẽ, các loại mã độc ngày càng phức tạp và có khả năng vượt qua các hệ thống phát hiện truyền thống dựa trên chữ ký. Học máy (Machine Learning) và học sâu (Deep Learning) được xem là hướng tiếp cận hiệu quả để phát hiện các hành vi bất thường và nhận diện mã độc một cách tự động.</p>
+                            <p><strong>Phạm vi tìm kiếm:</strong> Báo cáo tập trung vào các công trình nghiên cứu liên quan đến Machine Learning và Deep Learning trong phát hiện malware được công bố trong giai đoạn 2020-2026, bao gồm bài báo khoa học, sách chuyên khảo và báo cáo từ các tổ chức công nghệ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://docs.google.com/document/d/1ljou6CO3n1Fs-1BpvQFJlInJr40UzzBL/edit?usp=sharing&ouid=111301617329278343043&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File Google Docs
+                </a>
+                <button onclick="closeModal('modal-bai2')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bài 3 -->
+    <div id="modal-bai3" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai3')"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Báo cáo Thử nghiệm viết Prompt</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai3')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-4xl mx-auto space-y-8">
+                    
+                    <!-- Title & Intro -->
+                    <div class="text-center space-y-2">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Thử nghiệm viết Prompt hiệu quả trong Học tập</h2>
+                        <p class="text-slate-500 font-medium">Đánh giá khả năng khai thác AI tạo sinh qua 3 cấp độ Prompt</p>
+                    </div>
+
+                    <!-- Metadata Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex gap-3">
+                            <i class="fa-solid fa-bullseye text-purple-500 mt-1"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-900">Mục tiêu</h5>
+                                <p class="text-sm text-slate-600 mt-1">Thử nghiệm cách viết prompt ở ba mức độ khác nhau để khai thác AI hiệu quả hơn trong học tập.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex gap-3">
+                            <i class="fa-solid fa-microchip text-purple-500 mt-1"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-900">Công cụ & Tiêu chí</h5>
+                                <p class="text-sm text-slate-600 mt-1">Sử dụng ChatGPT (Tiếng Việt). Đánh giá dựa trên: độ đầy đủ, độ rõ ràng/cấu trúc, mức độ phù hợp và khả năng dùng ngay.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1. Tác vụ -->
+                    <div>
+                        <h4 class="font-bold text-purple-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-list-check"></i> 1. Các tác vụ học tập được chọn</h4>
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                            <ul class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <li class="p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors">
+                                    <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                                    <div>
+                                        <strong class="text-slate-800">Tóm tắt tài liệu học thuật:</strong> Cần giữ được ý chính, mạch lập luận và thuật ngữ quan trọng, tránh rút gọn quá mức.
+                                    </div>
+                                </li>
+                                <li class="p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors">
+                                    <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">2</span>
+                                    <div>
+                                        <strong class="text-slate-800">Giải thích khái niệm phức tạp:</strong> Phải xác định rõ đối tượng người học, mức nền tảng và mức đơn giản hóa phù hợp.
+                                    </div>
+                                </li>
+                                <li class="p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors">
+                                    <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs shrink-0">3</span>
+                                    <div>
+                                        <strong class="text-slate-800">Tạo bộ câu hỏi ôn tập:</strong> Cần bảo đảm độ bao quát, phân tầng độ khó và có đáp án để sử dụng ngay khi ôn bài.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 2. Sự tiến hóa của Prompt (Ví dụ minh họa Tác vụ 1) -->
+                    <div>
+                        <h4 class="font-bold text-purple-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-code"></i> 2. Sự tiến hóa của Prompt (Ví dụ Tác vụ 1 & 2)</h4>
+                        
+                        <div class="space-y-6">
+                            <!-- Khối so sánh 1 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                                <h5 class="font-bold text-slate-800">Tác vụ: Tóm tắt bài đọc học thuật</h5>
+                                
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-slate-400">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Mức độ 1: Cơ bản</span>
+                                        <p class="text-sm text-slate-700 font-mono">"Hãy tóm tắt đoạn văn sau trong 5-6 câu. [Đoạn văn...]"</p>
+                                    </div>
+                                    <div class="p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1 block">Mức độ 2: Cải tiến (Thêm ràng buộc)</span>
+                                        <p class="text-sm text-slate-700 font-mono">"Đọc đoạn văn dưới đây và viết bản tóm tắt 120-150 từ bằng tiếng Việt. Yêu cầu: nêu rõ chủ đề trung tâm; trình bày 2-3 luận điểm chính; giữ lại thuật ngữ học thuật quan trọng; nêu kết luận hoặc hàm ý chính của tác giả."</p>
+                                    </div>
+                                    <div class="p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1 block">Mức độ 3: Nâng cao (Đóng vai + Định dạng)</span>
+                                        <p class="text-sm text-slate-700 font-mono">"Bạn là trợ giảng môn Kỹ năng học đại học. Hãy tóm tắt đoạn văn học thuật dưới đây cho sinh viên năm nhất.<br>Quy trình: (1) xác định vấn đề chính; (2) rút ra 3 ý theo khung bối cảnh - phát hiện chính - điều kiện/giới hạn; (3) viết bản tóm tắt 130-160 từ.<br>Trình bày theo mẫu: Chủ đề | 3 ý chính | Tóm tắt hoàn chỉnh."</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Khối so sánh 2 -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                                <h5 class="font-bold text-slate-800">Tác vụ: Giải thích khái niệm (Gradient Descent)</h5>
+                                
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-slate-400">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Mức độ 1: Cơ bản</span>
+                                        <p class="text-sm text-slate-700 font-mono">"Hãy giải thích gradient descent là gì."</p>
+                                    </div>
+                                    <div class="p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1 block">Mức độ 3: Nâng cao (Chiến lược dạy học)</span>
+                                        <p class="text-sm text-slate-700 font-mono">"Bạn là gia sư Toán - AI. Hãy dạy gradient descent cho một sinh viên mới học machine learning. Trình tự giải thích: kiến thức nền cần có; ẩn dụ 'đi xuống thung lũng trong sương mù'; mô tả bán-kỹ thuật với các khái niệm hàm mất mát, learning rate... Yêu cầu: câu ngắn, rõ, dễ học lại; có tiêu đề phụ."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Bảng Điểm -->
+                    <div>
+                        <h4 class="font-bold text-purple-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-line"></i> 3. Kết quả đánh giá (Thang 10)</h4>
+                        <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700">Tác vụ</th>
+                                        <th class="px-4 py-3 text-center font-semibold text-slate-700">Cơ bản</th>
+                                        <th class="px-4 py-3 text-center font-semibold text-slate-700">Cải tiến</th>
+                                        <th class="px-4 py-3 text-center font-semibold text-slate-700">Nâng cao</th>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700">Nhận xét xu hướng</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-600">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="px-4 py-3 font-medium text-slate-800">Tóm tắt tài liệu</td>
+                                        <td class="px-4 py-3 text-center text-slate-500">6.5</td>
+                                        <td class="px-4 py-3 text-center font-medium text-blue-600">8.3</td>
+                                        <td class="px-4 py-3 text-center font-bold text-purple-600">9.2</td>
+                                        <td class="px-4 py-3 text-xs">Prompt có khung rõ ràng giúp giữ ý đầy đủ và ít bỏ sót hơn.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="px-4 py-3 font-medium text-slate-800">Giải thích khái niệm</td>
+                                        <td class="px-4 py-3 text-center text-slate-500">5.8</td>
+                                        <td class="px-4 py-3 text-center font-medium text-blue-600">8.4</td>
+                                        <td class="px-4 py-3 text-center font-bold text-purple-600">9.4</td>
+                                        <td class="px-4 py-3 text-xs">Xác định rõ đối tượng người học làm chất lượng tăng rõ nhất.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="px-4 py-3 font-medium text-slate-800">Tạo câu hỏi ôn tập</td>
+                                        <td class="px-4 py-3 text-center text-slate-500">4.8</td>
+                                        <td class="px-4 py-3 text-center font-medium text-blue-600">8.1</td>
+                                        <td class="px-4 py-3 text-center font-bold text-purple-600">9.5</td>
+                                        <td class="px-4 py-3 text-xs">Hưởng lợi mạnh nhất từ việc yêu cầu cấu trúc và ma trận độ khó.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4. Bài học -->
+                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-100 shadow-sm">
+                        <h4 class="font-bold text-purple-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-500"></i> 4. Bài học & Nguyên tắc rút ra</h4>
+                        <ul class="space-y-3 text-sm text-purple-900">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-purple-500 mt-0.5"></i>
+                                <span><strong>Giảm sự mơ hồ:</strong> Sự khác biệt không đến từ độ dài, mà đến từ việc cung cấp cho AI các ràng buộc cụ thể (độ dài, đối tượng, định dạng).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-purple-500 mt-0.5"></i>
+                                <span><strong>Xác định đối tượng:</strong> Trong học tập, việc yêu cầu AI đóng vai (Role-playing) hoặc xác định người nhận thông tin (ví dụ: học sinh lớp 12) giúp văn phong dễ hiểu hơn gấp nhiều lần.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-purple-500 mt-0.5"></i>
+                                <span><strong>Chia nhỏ quy trình (Step-by-step):</strong> Thay vì yêu cầu một cục đầu ra, hãy yêu cầu AI làm theo trình tự (1. Xác định ý -> 2. Lập dàn ý -> 3. Viết).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://docs.google.com/document/d/1fOhk006eAXV45l7NxzOsVmmIbHZUxozl/edit?usp=sharing&ouid=111301617329278343043&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File Google Docs
+                </a>
+                <button onclick="closeModal('modal-bai3')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bài 4 -->
+    <div id="modal-bai4" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai4')"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Báo Cáo Công Cụ Hợp Tác Trực Tuyến</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai4')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-4xl mx-auto space-y-10">
+                    
+                    <!-- Title & Intro -->
+                    <div class="text-center space-y-3">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Sử dụng công cụ hợp tác trực tuyến trong dự án nhóm</h2>
+                        <p class="text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                            Trong dự án nhóm này, tôi đảm nhiệm vai trò theo dõi tiến độ công việc cá nhân, đóng góp nội dung, và tổ chức tệp tin. Báo cáo mô tả các thao tác thực hiện và đánh giá năng suất qua 4 công cụ chính: <strong class="text-slate-800">Trello, Google Docs, Google Drive, và Discord</strong>.
+                        </p>
+                    </div>
+
+                    <!-- 1. Bảng Công cụ (Được thiết kế lại thành Grid) -->
+                    <div>
+                        <h4 class="font-bold text-orange-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-toolbox"></i> 1. Các công cụ hợp tác đã sử dụng</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Trello -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded bg-[#0052CC]/10 text-[#0052CC] flex items-center justify-center"><i class="fa-brands fa-trello"></i></div>
+                                    <h5 class="font-bold text-slate-900">Quản lý dự án: Trello</h5>
+                                </div>
+                                <div class="text-sm space-y-2">
+                                    <p><strong class="text-slate-700">Mục đích:</strong> Tạo thẻ công việc, gắn deadline, cập nhật trạng thái.</p>
+                                    <p class="text-slate-600 bg-slate-50 p-2 rounded border-l-2 border-[#0052CC]">Tôi tự quản lý danh sách nhiệm vụ và cập nhật tiến độ ít nhất 3 lần/tuần.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Google Docs -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-colors">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded bg-[#4285F4]/10 text-[#4285F4] flex items-center justify-center"><i class="fa-solid fa-file-word"></i></div>
+                                    <h5 class="font-bold text-slate-900">Soạn thảo: Google Docs</h5>
+                                </div>
+                                <div class="text-sm space-y-2">
+                                    <p><strong class="text-slate-700">Mục đích:</strong> Viết nội dung, chỉnh sửa, nhận xét, theo dõi lịch sử.</p>
+                                    <p class="text-slate-600 bg-slate-50 p-2 rounded border-l-2 border-[#4285F4]">Tôi bổ sung nội dung, chỉnh bố cục và phản hồi comment của nhóm.</p>
+                                </div>
+                            </div>
+
+                            <!-- Google Drive -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-green-300 transition-colors">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded bg-[#0F9D58]/10 text-[#0F9D58] flex items-center justify-center"><i class="fa-brands fa-google-drive"></i></div>
+                                    <h5 class="font-bold text-slate-900">Lưu trữ: Google Drive</h5>
+                                </div>
+                                <div class="text-sm space-y-2">
+                                    <p><strong class="text-slate-700">Mục đích:</strong> Lưu thư mục dự án, phân loại tệp, phân quyền truy cập.</p>
+                                    <p class="text-slate-600 bg-slate-50 p-2 rounded border-l-2 border-[#0F9D58]">Tôi tạo cấu trúc thư mục và đặt tên file theo quy tắc thống nhất.</p>
+                                </div>
+                            </div>
+
+                            <!-- Discord -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-indigo-300 transition-colors">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-8 h-8 rounded bg-[#5865F2]/10 text-[#5865F2] flex items-center justify-center"><i class="fa-brands fa-discord"></i></div>
+                                    <h5 class="font-bold text-slate-900">Giao tiếp: Discord</h5>
+                                </div>
+                                <div class="text-sm space-y-2">
+                                    <p><strong class="text-slate-700">Mục đích:</strong> Trao đổi nhanh, nhắc deadline, hỗ trợ thành viên.</p>
+                                    <p class="text-slate-600 bg-slate-50 p-2 rounded border-l-2 border-[#5865F2]">Tôi chủ động đặt câu hỏi, phản hồi và xác nhận đầu việc với nhóm.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Mô tả chi tiết -->
+                    <div>
+                        <h4 class="font-bold text-orange-700 text-lg mb-6 flex items-center gap-2"><i class="fa-solid fa-list-check"></i> 2. Mô tả chi tiết các tác vụ cá nhân</h4>
+                        
+                        <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
+                            
+                            <!-- Task 1: Trello -->
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-orange-100 text-orange-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                    <i class="fa-brands fa-trello text-sm"></i>
+                                </div>
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                    <h5 class="font-bold text-slate-800 mb-2">3.1. Quản lý nhiệm vụ trên Trello</h5>
+                                    <p class="text-sm text-slate-600 mb-3">Tiếp nhận nhiệm vụ, bổ sung tiêu đề, mô tả, deadline, checklist. Phân chia thẻ thành To do, Doing, Done và cập nhật liên tục. Sử dụng nhãn dán để ưu tiên công việc.</p>
+                                    <!-- Thay link src bằng link ảnh Trello thực tế của bạn -->
+                                </div>
+                            </div>
+
+                            <!-- Task 2: Docs -->
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-orange-100 text-orange-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                    <i class="fa-solid fa-file-word text-sm"></i>
+                                </div>
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                    <h5 class="font-bold text-slate-800 mb-2">3.2. Lịch sử chỉnh sửa trên Google Docs</h5>
+                                    <p class="text-sm text-slate-600 mb-3">Trực tiếp viết, hiệu chỉnh cấu trúc và dùng chức năng nhận xét để phản hồi nhóm. Tận dụng lịch sử phiên bản để truy vết và minh chứng đóng góp cá nhân rõ ràng.</p>
+                                    <!-- Thay link src bằng link ảnh Docs thực tế của bạn -->
+                                </div>
+                            </div>
+
+                            <!-- Task 3: Discord -->
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-orange-100 text-orange-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                    <i class="fa-brands fa-discord text-sm"></i>
+                                </div>
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                    <h5 class="font-bold text-slate-800 mb-2">3.3. Tương tác chủ động trên Discord</h5>
+                                    <p class="text-sm text-slate-600 mb-3">Hỏi lại yêu cầu, nhắc deadline và hỗ trợ thành viên khác khi họ gặp khó khăn. Mọi tương tác đều công khai trên kênh chung để đồng bộ luồng thông tin.</p>
+                                    <!-- Thay link src bằng link ảnh Discord thực tế của bạn -->
+                                </div>
+                            </div>
+
+                            <!-- Task 4: Drive -->
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-orange-100 text-orange-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                    <i class="fa-brands fa-google-drive text-sm"></i>
+                                </div>
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                    <h5 class="font-bold text-slate-800 mb-2">3.4. Tổ chức tệp tin khoa học trên Drive</h5>
+                                    <p class="text-sm text-slate-600 mb-3">Tạo thư mục con (Tài liệu tham khảo, Hình ảnh, Sản phẩm...), đặt tên tệp theo quy tắc (VD: Nhom3_Noidung_v1) và thiết lập quyền truy cập an toàn.</p>
+                                    <!-- Thay link src bằng link ảnh Drive thực tế của bạn -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3. Thách thức & Giải pháp -->
+                    <div>
+                        <h4 class="font-bold text-orange-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> 3. Thách thức nhóm & Cách tôi giải quyết</h4>
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                            <ul class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <li class="p-4 hover:bg-slate-50 transition-colors md:flex md:gap-4">
+                                    <div class="md:w-1/2 mb-2 md:mb-0">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-xmark text-red-500 mr-2"></i>Thách thức: Đồng bộ tiến độ</span>
+                                        Một số đầu việc bị chậm nếu chỉ trao đổi miệng/nhắn riêng.
+                                    </div>
+                                    <div class="md:w-1/2 border-l-2 border-orange-200 pl-4">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-check text-green-500 mr-2"></i>Cách giải quyết</span>
+                                        Cập nhật trạng thái trực tiếp trên Trello, gắn deadline và nhắc lại trên Discord vào các mốc quan trọng.
+                                    </div>
+                                </li>
+                                <li class="p-4 hover:bg-slate-50 transition-colors md:flex md:gap-4">
+                                    <div class="md:w-1/2 mb-2 md:mb-0">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-xmark text-red-500 mr-2"></i>Thách thức: Chồng chéo nội dung</span>
+                                        Nhiều người cùng chỉnh sửa khiến bố cục thiếu thống nhất.
+                                    </div>
+                                    <div class="md:w-1/2 border-l-2 border-orange-200 pl-4">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-check text-green-500 mr-2"></i>Cách giải quyết</span>
+                                        Dùng comment trên Docs để thống nhất hướng sửa trước khi chỉnh trực tiếp, rà lại cấu trúc sau mỗi lượt góp ý.
+                                    </div>
+                                </li>
+                                <li class="p-4 hover:bg-slate-50 transition-colors md:flex md:gap-4">
+                                    <div class="md:w-1/2 mb-2 md:mb-0">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-xmark text-red-500 mr-2"></i>Thách thức: Thất lạc tệp tin</span>
+                                        Nhiều file ảnh, bản nháp khiến việc tìm lại rất mất thời gian.
+                                    </div>
+                                    <div class="md:w-1/2 border-l-2 border-orange-200 pl-4">
+                                        <span class="font-semibold text-slate-800 block mb-1"><i class="fa-solid fa-check text-green-500 mr-2"></i>Cách giải quyết</span>
+                                        Sắp xếp theo cấp thư mục trên Drive, đặt tên file theo quy chuẩn và phân quyền truy cập phù hợp.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 4. Kết luận -->
+                    <div class="bg-orange-50 p-6 rounded-xl border border-orange-100 shadow-sm text-sm text-slate-700 leading-relaxed">
+                        <p class="mb-3">
+                            Việc sử dụng các công cụ hợp tác (Trello, Docs, Drive, Discord) không chỉ giúp công việc được tổ chức rõ ràng mà còn rèn luyện tính chủ động, kỷ luật. Khi được sử dụng đồng bộ, các công cụ này giúp tôi <strong class="text-orange-700">kiểm soát tiến độ tốt hơn, minh bạch hóa đóng góp cá nhân và giảm đáng kể sai sót</strong>.
+                        </p>
+                        <p>
+                            Từ trải nghiệm thực tế, tôi rút ra rằng hiệu quả không chỉ nằm ở công cụ, mà phụ thuộc vào thói quen nhất quán của mỗi thành viên: cập nhật thường xuyên, lưu trữ khoa học và phản hồi đúng kênh.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://docs.google.com/document/d/1G95ohBBs4A6YBk4IW_xDAOIrBVJO_SN0/edit?usp=sharing&ouid=111301617329278343043&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File Google Docs
+                </a>
+                <button onclick="closeModal('modal-bai4')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bài 5 -->
+    <div id="modal-bai5" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai5')"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Báo Cáo: AI Trong Sáng Tạo Nội Dung</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai5')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-4xl mx-auto space-y-10">
+                    
+                    <!-- Title & Intro -->
+                    <div class="text-center space-y-4">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Ứng dụng AI Tạo Sinh Trong Sáng Tạo Nội Dung Số</h2>
+                        <div class="bg-pink-50 p-6 rounded-xl border border-pink-100 shadow-sm text-left inline-block w-full">
+                            <h4 class="font-bold text-pink-800 text-lg mb-2 flex items-center gap-2"><i class="fa-solid fa-bullseye"></i> I. Giới thiệu dự án</h4>
+                            <p class="text-slate-700 leading-relaxed text-sm mb-2">
+                                Dự án tập trung vào việc thiết kế một Infographic nhằm nâng cao nhận thức và cung cấp các biện pháp bảo mật thông tin cá nhân trên không gian mạng, hướng tới đối tượng người trẻ (Gen Z).
+                            </p>
+                            <p class="text-slate-700 leading-relaxed text-sm">
+                                <strong>Mục tiêu:</strong> Ứng dụng các công cụ trí tuệ nhân tạo để tăng tốc quá trình nghiên cứu nội dung, tạo hình ảnh minh họa độc quyền và thiết kế bố cục, đồng thời giữ vững tư duy phản biện của cá nhân trong việc chắt lọc thông tin và truyền tải thông điệp một cách trực quan, dễ hiểu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quá trình sử dụng công cụ -->
+                    <div>
+                        <h4 class="font-bold text-pink-700 text-xl mb-6 flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-microchip"></i> II. Quá trình sử dụng công cụ AI</h4>
+                        
+                        <div class="space-y-8">
+                            <!-- 1. ChatGPT -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-lg bg-[#10A37F]/10 text-[#10A37F] flex items-center justify-center text-xl"><i class="fa-solid fa-comment-dots"></i></div>
+                                    <h5 class="font-bold text-slate-900 text-lg">1. Công cụ tạo văn bản: ChatGPT (GPT-4/GPT-3.5)</h5>
+                                </div>
+                                
+                                <div class="space-y-4 text-sm text-slate-600">
+                                    <p><strong class="text-slate-800">Mục tiêu:</strong> Lên dàn ý và tóm tắt nội dung kiến thức an ninh mạng thành các đoạn văn ngắn gọn, phù hợp với định dạng Infographic.</p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-[#10A37F]">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-[#10A37F] mb-1 block">Prompt sử dụng</span>
+                                        <p class="font-mono text-slate-700">"Hãy đóng vai một chuyên gia an ninh mạng. Viết nội dung cho một Infographic dành cho Gen Z với chủ đề Bảo vệ dữ liệu cá nhân online. Chia làm 4 mục chính: 1. Nguy cơ, 2. Quản lý Mật khẩu, 3. Nhận diện Lừa đảo (Phishing), 4. Dấu chân kỹ thuật số. Mỗi mục chỉ viết tối đa 3 gạch đầu dòng, ngôn ngữ hiện đại, ngắn gọn, có sử dụng emoji."</p>
+                                    </div>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                        <div>
+                                            <p><strong class="text-slate-800 block mb-1">Kết quả:</strong> ChatGPT cung cấp một dàn ý rất rõ ràng, ngôn từ bắt trend và cấu trúc chia đoạn hợp lý.</p>
+                                        </div>
+                                        <div>
+                                            <p><strong class="text-slate-800 block mb-1">Chỉnh sửa cá nhân:</strong> Một số gạch đầu dòng hơi dài dòng và dùng từ chuyên ngành. Tôi đã biên tập lại, rút gọn thành các cụm từ hành động (call-to-action) ngắn gọn hơn để vừa vặn với thiết kế.</p>
+                                        </div>
+                                    </div>
+                                    <!-- Placeholder cho ảnh minh chứng ChatGPT -->
+                                </div>
+                            </div>
+
+                            <!-- 2. DALL-E 3 -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl"><i class="fa-solid fa-image"></i></div>
+                                    <h5 class="font-bold text-slate-900 text-lg">2. Công cụ tạo hình ảnh: Bing Image Creator (DALL-E 3)</h5>
+                                </div>
+                                
+                                <div class="space-y-4 text-sm text-slate-600">
+                                    <p><strong class="text-slate-800">Mục tiêu:</strong> Tạo các icon và hình minh họa (illustrations) mang phong cách 3D hiện đại, thống nhất về mặt thị giác để chèn vào Infographic.</p>
+                                    
+                                    <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1 block">Prompt sử dụng</span>
+                                        <p class="font-mono text-slate-700">"A 3D isometric illustration of a glowing blue padlock protecting a smartphone, futuristic cyber security concept, clean white background, vibrant colors, highly detailed, 8k resolution."</p>
+                                    </div>
+                                    
+                                    <p><strong class="text-slate-800">Kết quả:</strong> DALL-E 3 tạo ra 4 lựa chọn hình ảnh 3D rất sắc nét, đúng chủ đề công nghệ và bảo mật. Nền trắng giúp việc tách nền sau này dễ dàng hơn.</p>
+                                    
+                                    <!-- Placeholder cho ảnh DALL-E -->
+                                    <div class="flex justify-center">
+                                        <img src="https://placehold.co/600x400/f8fafc/3b82f6?text=Hinh+Anh+3D+DALL-E+Tao+Ra" alt="Minh chứng DALL-E 3" class="w-full max-w-lg h-auto rounded-lg border border-slate-200 mt-2 object-cover shadow-sm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Canva AI -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-xl"><i class="fa-solid fa-pen-nib"></i></div>
+                                    <h5 class="font-bold text-slate-900 text-lg">3. Công cụ hỗ trợ thiết kế: Canva AI</h5>
+                                </div>
+                                
+                                <div class="space-y-2 text-sm text-slate-600">
+                                    <p><strong class="text-slate-800">Mục tiêu:</strong> Gợi ý bố cục Infographic và xử lý hình ảnh minh họa.</p>
+                                    <p><strong class="text-slate-800">Cách thực hiện:</strong> Tải các hình ảnh 3D từ DALL-E lên Canva, sử dụng công cụ <span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-mono text-xs">Background Remover</span> (Xóa nền AI) để tách vật thể ra khỏi nền trắng, giúp chúng hòa vào nền xanh gradient của Infographic. Đồng thời, dùng <span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-mono text-xs">Magic Design</span> để thử nghiệm các font chữ phù hợp với phong cách công nghệ.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng so sánh -->
+                    <div>
+                        <h4 class="font-bold text-pink-700 text-xl mb-4 flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-scale-unbalanced"></i> III. So sánh quá trình sử dụng các công cụ</h4>
+                        <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700 w-1/4">Tiêu chí</th>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700 w-1/4">ChatGPT (Văn bản)</th>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700 w-1/4">DALL-E 3 (Hình ảnh)</th>
+                                        <th class="px-4 py-3 text-left font-semibold text-slate-700 w-1/4">Canva AI (Thiết kế)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-600">
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50/50">Điểm mạnh</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-plus text-green-500 mr-1"></i> Tổng hợp kiến thức nhanh, cấu trúc thông tin logic, dễ dàng điều chỉnh tone giọng.</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-plus text-green-500 mr-1"></i> Khả năng bám sát chi tiết prompt tốt, hình ảnh 3D có độ thẩm mỹ cao và ánh sáng đẹp.</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-plus text-green-500 mr-1"></i> Hệ sinh thái tích hợp tiện lợi, tính năng tách nền cực kỳ chính xác và nhanh chóng.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50/50">Hạn chế</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-minus text-red-400 mr-1"></i> Văn phong đôi khi còn mang tính máy móc, cần phải biên tập lại để có điểm nhấn.</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-minus text-red-400 mr-1"></i> Đôi khi sinh ra các chữ cái vô nghĩa lẫn trong hình ảnh, khó điều chỉnh một chi tiết nhỏ.</td>
+                                        <td class="px-4 py-4"><i class="fa-solid fa-minus text-red-400 mr-1"></i> Các gợi ý thiết kế toàn trang (Magic Design) đôi khi chưa phân bổ tốt không gian cho text.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Phân tích & Kết luận -->
+                    <div>
+                        <h4 class="font-bold text-pink-700 text-xl mb-4 flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-chart-pie"></i> IV. Phân tích vai trò của AI</h4>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h5 class="font-bold text-slate-800 mb-3 text-center"><span class="bg-pink-100 text-pink-700 w-6 h-6 inline-flex items-center justify-center rounded-full text-sm mr-2">1</span>AI làm tốt & Hạn chế</h5>
+                                <p class="text-sm text-slate-600">AI xuất sắc trong giai đoạn <em>Brainstorming</em> và tạo nguyên liệu thô, giúp vượt qua sự bí ý tưởng. Tuy nhiên, AI thiếu sự thấu cảm; việc kết nối thông tin thành luồng thị giác có ý nghĩa vẫn dựa vào tư duy thẩm mỹ của con người.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h5 class="font-bold text-slate-800 mb-3 text-center"><span class="bg-pink-100 text-pink-700 w-6 h-6 inline-flex items-center justify-center rounded-full text-sm mr-2">2</span>Thay đổi quy trình</h5>
+                                <p class="text-sm text-slate-600">Trước đây mất 2-3 ngày, nay với AI rút xuống còn 4-5 tiếng. Vai trò của người làm nội dung chuyển từ 'người thợ chế tác' sang vị trí 'đạo diễn nghệ thuật' và 'biên tập viên'.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h5 class="font-bold text-slate-800 mb-3 text-center"><span class="bg-pink-100 text-pink-700 w-6 h-6 inline-flex items-center justify-center rounded-full text-sm mr-2">3</span>Vấn đề đạo đức</h5>
+                                <p class="text-sm text-slate-600">Cần kiểm chứng tính chính xác của thông tin do AI cung cấp. Đồng thời, minh bạch về bản quyền khi sử dụng hình ảnh do AI tạo ra vì nó học từ dữ liệu của các nghệ sĩ khác.</p>
+                            </div>
+                        </div>
+
+                        <!-- Kết luận box -->
+                        <div class="bg-gradient-to-r from-pink-600 to-purple-600 p-1 rounded-2xl shadow-lg">
+                            <div class="bg-white p-6 rounded-xl h-full flex flex-col justify-center items-center text-center">
+                                <h4 class="font-bold text-slate-900 text-xl mb-3">V. Kết Luận & Sản Phẩm Cuối Cùng</h4>
+                                <p class="text-slate-700">
+                                    Dự án chứng minh rằng công cụ AI tạo sinh là một trợ thủ đắc lực, nhưng <strong class="text-pink-600">không thể thay thế hoàn toàn sự sáng tạo của con người</strong>. Sản phẩm cuối cùng là sự giao thoa hoàn hảo: AI cung cấp tốc độ và tài nguyên nguyên bản, còn con người thổi hồn vào đó thông qua việc sắp xếp, tinh chỉnh ngôn từ và điều phối thị giác.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://docs.google.com/document/d/1pi-Zhc-maTtj4xAgNDqrkG8y_prdjrql/edit?usp=sharing&ouid=111301617329278343043&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File Google Docs
+                </a>
+                <button onclick="closeModal('modal-bai5')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bài 6 -->
+    <div id="modal-bai6" class="modal fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center px-4 py-6 sm:p-0">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal('modal-bai6')"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content bg-white rounded-2xl shadow-2xl relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Báo Cáo: Liêm Chính Học Thuật với AI</h3>
+                        <p class="text-xs text-slate-500 font-mono">Trần Hoàng Nam - 25020284</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-bai6')" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto no-scrollbar flex-grow bg-slate-50/30">
+                <div class="max-w-4xl mx-auto space-y-10">
+                    
+                    <!-- Title & Intro -->
+                    <div class="text-center space-y-3">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Sử dụng AI có trách nhiệm và đạo đức trong học thuật</h2>
+                        <p class="text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                            Báo cáo phân tích ranh giới giữa việc ứng dụng AI như một công cụ hỗ trợ và các vi phạm đạo đức, từ đó xây dựng bộ nguyên tắc cá nhân trong môi trường đại học.
+                        </p>
+                    </div>
+
+                    <!-- I. Chính sách -->
+                    <div>
+                        <h4 class="font-bold text-green-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-building-columns"></i> I. Chính sách của Trường Đại học về việc sử dụng AI</h4>
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <p class="text-slate-700 mb-4">Hiện nay, nhiều trường đại học lớn tại Việt Nam đang từng bước xây dựng và hoàn thiện khung chính sách về việc ứng dụng Trí tuệ nhân tạo (AI). Nhìn chung, chính sách mang tinh thần <strong class="text-green-700">"Mở rộng nhưng có kiểm soát"</strong>:</p>
+                            
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-green-50/50 p-4 rounded-lg border border-green-100">
+                                    <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-3"><i class="fa-solid fa-check"></i></div>
+                                    <h5 class="font-bold text-slate-800 text-sm mb-2">Khuyến khích hỗ trợ</h5>
+                                    <p class="text-xs text-slate-600">Sinh viên được phép dùng AI để tìm kiếm tài liệu, lên ý tưởng (brainstorming), lập dàn ý, hoặc kiểm tra lỗi ngữ pháp.</p>
+                                </div>
+                                <div class="bg-red-50/50 p-4 rounded-lg border border-red-100">
+                                    <div class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-3"><i class="fa-solid fa-ban"></i></div>
+                                    <h5 class="font-bold text-slate-800 text-sm mb-2">Nghiêm cấm gian lận</h5>
+                                    <p class="text-xs text-slate-600">Việc sử dụng AI để tạo ra toàn bộ nội dung bài luận, đồ án và nộp dưới tên mình bị coi là vi phạm liêm chính học thuật (đạo văn công nghệ).</p>
+                                </div>
+                                <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                                    <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-3"><i class="fa-solid fa-eye"></i></div>
+                                    <h5 class="font-bold text-slate-800 text-sm mb-2">Yêu cầu minh bạch</h5>
+                                    <p class="text-xs text-slate-600">Bất kỳ nội dung nào có sự can thiệp của AI đều phải được khai báo và trích dẫn rõ ràng trong danh mục tài liệu tham khảo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- II. Áp dụng thực tế -->
+                    <div>
+                        <h4 class="font-bold text-green-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-laptop-code"></i> II. Áp dụng AI vào nhiệm vụ học tập thực tế</h4>
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                            <div class="p-6 space-y-6">
+                                <!-- Nhiệm vụ -->
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-2">1. Nhiệm vụ đã chọn</h5>
+                                    <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg border-l-4 border-slate-300">Chuẩn bị dàn ý cho bài thuyết trình môn học với chủ đề: <em>"Tác động của Trí tuệ nhân tạo đối với thị trường lao động trẻ tại Việt Nam"</em>.</p>
+                                </div>
+
+                                <!-- Prompt & Output -->
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-2">2. Quá trình sử dụng AI (ChatGPT/Gemini)</h5>
+                                    <div class="bg-slate-800 p-4 rounded-lg text-slate-300 text-sm mb-3">
+                                        <span class="text-green-400 font-bold uppercase text-xs tracking-wider mb-1 block">Prompt đã sử dụng:</span>
+                                        <p class="font-mono">"Hãy đóng vai một chuyên gia nhân sự. Lập một dàn ý chi tiết cho bài thuyết trình dài 10 phút về chủ đề Tác động của AI đối với thị trường lao động trẻ tại Việt Nam. Yêu cầu có đủ 3 phần: Mở đầu, Nội dung chính (Cơ hội & Thách thức), và Kết luận."</p>
+                                    </div>
+                                    <div class="flex flex-col md:flex-row gap-4 items-start">
+                                        <div class="md:w-1/2">
+                                            <p class="text-sm text-slate-600 leading-relaxed"><strong class="text-slate-800">Đầu ra của AI:</strong> AI cung cấp một dàn ý rất logic, chia thời gian cụ thể cho từng phần (ví dụ: Mở đầu 2 phút, Cơ hội 3 phút...). Tuy nhiên, các luận điểm còn khá chung chung và thiếu số liệu thực tế tại Việt Nam.</p>
+                                        </div>
+                                        <div class="md:w-1/2 w-full">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Đánh giá & Chỉnh sửa -->
+                                <div class="border-t border-slate-100 pt-4">
+                                    <h5 class="font-bold text-slate-800 mb-2">3. Đánh giá, chỉnh sửa và tích hợp</h5>
+                                    <ul class="space-y-2 text-sm text-slate-600 list-disc list-inside">
+                                        <li><strong>Đánh giá:</strong> Khung cấu trúc bài do AI gợi ý rất khoa học, dễ theo dõi. Nhưng nội dung chưa đủ sâu sắc.</li>
+                                        <li><strong>Chỉnh sửa cá nhân:</strong> Giữ lại cấu trúc 3 phần. Bổ sung <em>số liệu tỷ lệ thất nghiệp</em> của thanh niên VN từ Tổng cục Thống kê (GSO) vào phần 'Thách thức'. Thay thế các ví dụ chung chung bằng <em>ví dụ thực tế về ngành IT và Marketing tại Hà Nội</em> vào phần 'Cơ hội'.</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Trích dẫn -->
+                                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                                    <h5 class="font-bold text-green-800 mb-2 text-sm"><i class="fa-solid fa-quote-left mr-2"></i>4. Trích dẫn minh bạch trong Slide</h5>
+                                    <p class="text-sm text-slate-700 italic">"Dàn ý cơ bản của bài thuyết trình này được thiết kế với sự hỗ trợ của ChatGPT (OpenAI, 2026). Các số liệu và phân tích chuyên sâu được tác giả tự tổng hợp và kiểm chứng."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- III. Phân tích đạo đức -->
+                    <div>
+                        <h4 class="font-bold text-green-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass"></i> III. Phân tích các vấn đề đạo đức trong học thuật với AI</h4>
+                        <div class="space-y-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-1">1. Ranh giới giữa hỗ trợ hợp lý và gian lận</h5>
+                                    <p class="text-sm text-slate-600">Sự khác biệt nằm ở "Quyền tác giả". Hỗ trợ là khi AI làm gia sư (vượt qua bí ý tưởng, sửa lỗi). Gian lận là khi AI làm "người làm thuê", viết toàn bộ và sinh viên nộp lấy điểm mà không đóng góp chất xám.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-regular fa-copyright"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-1">2. Vấn đề quyền sở hữu trí tuệ và trích dẫn</h5>
+                                    <p class="text-sm text-slate-600">AI học từ dữ liệu có bản quyền. Việc sử dụng sản phẩm AI đặt ra câu hỏi lớn về bản quyền. Người học bắt buộc phải coi AI là nguồn tham khảo đặc biệt và trích dẫn minh bạch (VD: chuẩn APA cho Generative AI).</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-brain"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-1">3. Tác động đến quá trình học tập</h5>
+                                    <p class="text-sm text-slate-600">Tích cực: Tiết kiệm thời gian, tập trung tư duy bậc cao. Tiêu cực: Dễ rơi vào "bẫy êm ái", làm thui chột kỹ năng đọc hiểu, viết và tư duy phản biện độc lập (Critical Thinking).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IV. Bộ nguyên tắc -->
+                    <div>
+                        <h4 class="font-bold text-green-700 text-lg mb-6 flex items-center gap-2"><i class="fa-solid fa-list-ol"></i> IV. Bộ 5 nguyên tắc cá nhân về sử dụng AI</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                            <!-- Rule 1 -->
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold font-mono">1</div>
+                                <h5 class="font-bold text-slate-800 mb-1">Trung thực tuyệt đối</h5>
+                                <p class="text-sm text-slate-600">Luôn khai báo rõ ràng và minh bạch nếu có sử dụng AI trong bất kỳ khâu nào của bài tập.</p>
+                            </div>
+                            <!-- Rule 2 -->
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold font-mono">2</div>
+                                <h5 class="font-bold text-slate-800 mb-1">AI là trợ lý, không phải tác giả</h5>
+                                <p class="text-sm text-slate-600">Chỉ dùng AI tìm ý tưởng, dàn ý. Phần nội dung chi tiết và ngôn từ phải do chính mình viết ra.</p>
+                            </div>
+                            <!-- Rule 3 -->
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold font-mono">3</div>
+                                <h5 class="font-bold text-slate-800 mb-1">Không tin tưởng mù quáng</h5>
+                                <p class="text-sm text-slate-600">Luôn Fact-check lại các sự kiện, số liệu bằng các nguồn tài liệu học thuật chính thống.</p>
+                            </div>
+                            <!-- Rule 4 -->
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold font-mono">4</div>
+                                <h5 class="font-bold text-slate-800 mb-1">Bảo mật thông tin</h5>
+                                <p class="text-sm text-slate-600">Tuyệt đối không đưa thông tin cá nhân nhạy cảm, dữ liệu chưa công bố lên các nền tảng AI.</p>
+                            </div>
+                            <!-- Rule 5 -->
+                            <div class="relative pl-12 md:col-span-2 md:w-1/2 md:mx-auto mt-2">
+                                <div class="absolute left-0 top-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold font-mono">5</div>
+                                <h5 class="font-bold text-slate-800 mb-1">Ưu tiên năng lực tự thân</h5>
+                                <p class="text-sm text-slate-600">Chỉ tìm đến AI khi bế tắc, luôn nỗ lực tự suy nghĩ và giải quyết vấn đề trước.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- V. Infographic -->
+                    <div>
+                        <h4 class="font-bold text-green-700 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-image"></i> V. Infographic Minh Họa</h4>
+                        <p class="text-sm text-slate-600 mb-4 text-center">Trực quan hóa bộ nguyên tắc "Sử dụng AI có trách nhiệm trong học thuật" do cá nhân tự thiết kế.</p>
+                        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex justify-center">
+                            <!-- Thay placeholder này bằng link ảnh Infographic thực tế của bạn -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="p-4 border-t border-slate-100 bg-white flex justify-between items-center">
+                <a href="https://docs.google.com/document/d/1u0sF7KDMb1KTA111WOIup66plzVwYrb8/edit?usp=sharing&ouid=111301617329278343043&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở File Google Docs
+                </a>
+                <button onclick="closeModal('modal-bai6')" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Logic Modals ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if(modal) {
+                modal.classList.remove('invisible', 'opacity-0');
+                modal.classList.add('active');
+                // Khóa scroll body khi mở modal
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if(modal) {
+                modal.classList.remove('active');
+                modal.classList.add('opacity-0');
+                
+                // Đợi transition xong mới ẩn hẳn
+                setTimeout(() => {
+                    modal.classList.add('invisible');
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+        }
+
+        // --- 1. Xử lý logic Accordion ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                
+                // Đóng mở item hiện tại
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                } else {
+                    // Đóng tất cả các item khác trước khi mở item mới
+                    document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                        activeItem.classList.remove('active');
+                    });
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- 2. Scrollspy cho Side Navigation ---
+        const sections = document.querySelectorAll('section');
+        const navDots = document.querySelectorAll('.side-nav-item');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px', // Điều chỉnh vùng bắt sự kiện cuộn
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const currentId = entry.target.getAttribute('id');
+                    
+                    // Xóa class active ở tất cả các dot
+                    document.querySelectorAll('.side-nav-dot').forEach(dot => {
+                        dot.classList.remove('active');
+                    });
+                    
+                    // Thêm class active vào dot tương ứng
+                    const activeNavItem = document.querySelector(`.side-nav-item[href="#${currentId}"]`);
+                    if (activeNavItem) {
+                        activeNavItem.querySelector('.side-nav-dot').classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
